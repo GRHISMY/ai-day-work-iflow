@@ -1,0 +1,596 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 55;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1E5C65AD2E4E35C10018C805 /* new_ai_day_workApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65AC2E4E35C10018C805 /* new_ai_day_workApp.swift */; };
+		1E5C65AF2E4E35C10018C805 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65AE2E4E35C10018C805 /* ContentView.swift */; };
+		1E5C65B12E4E35C20018C805 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1E5C65B02E4E35C20018C805 /* Assets.xcassets */; };
+		1E5C65B42E4E35C20018C805 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1E5C65B32E4E35C20018C805 /* Preview Assets.xcassets */; };
+		1E5C65B62E4E35C20018C805 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65B52E4E35C20018C805 /* Persistence.swift */; };
+		1E5C65B92E4E35C20018C805 /* new_ai_day_work.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65B72E4E35C20018C805 /* new_ai_day_work.xcdatamodeld */; };
+		1E5C65C42E4E35C30018C805 /* new_ai_day_workTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65C32E4E35C30018C805 /* new_ai_day_workTests.swift */; };
+		1E5C65CE2E4E35C30018C805 /* new_ai_day_workUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65CD2E4E35C30018C805 /* new_ai_day_workUITests.swift */; };
+		1E5C65D02E4E35C30018C805 /* new_ai_day_workUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5C65CF2E4E35C30018C805 /* new_ai_day_workUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1E5C65C02E4E35C30018C805 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1E5C65A12E4E35C10018C805 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1E5C65A82E4E35C10018C805;
+			remoteInfo = "new-ai-day-work";
+		};
+		1E5C65CA2E4E35C30018C805 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1E5C65A12E4E35C10018C805 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1E5C65A82E4E35C10018C805;
+			remoteInfo = "new-ai-day-work";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1E5C65A92E4E35C10018C805 /* new-ai-day-work.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "new-ai-day-work.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E5C65AC2E4E35C10018C805 /* new_ai_day_workApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = new_ai_day_workApp.swift; sourceTree = "<group>"; };
+		1E5C65AE2E4E35C10018C805 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1E5C65B02E4E35C20018C805 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1E5C65B32E4E35C20018C805 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		1E5C65B52E4E35C20018C805 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		1E5C65B82E4E35C20018C805 /* new_ai_day_work.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = new_ai_day_work.xcdatamodel; sourceTree = "<group>"; };
+		1E5C65BA2E4E35C20018C805 /* new_ai_day_work.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = new_ai_day_work.entitlements; sourceTree = "<group>"; };
+		1E5C65BF2E4E35C30018C805 /* new-ai-day-workTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "new-ai-day-workTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E5C65C32E4E35C30018C805 /* new_ai_day_workTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = new_ai_day_workTests.swift; sourceTree = "<group>"; };
+		1E5C65C92E4E35C30018C805 /* new-ai-day-workUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "new-ai-day-workUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E5C65CD2E4E35C30018C805 /* new_ai_day_workUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = new_ai_day_workUITests.swift; sourceTree = "<group>"; };
+		1E5C65CF2E4E35C30018C805 /* new_ai_day_workUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = new_ai_day_workUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1E5C65A62E4E35C10018C805 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E5C65BC2E4E35C30018C805 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E5C65C62E4E35C30018C805 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E5C65A02E4E35C10018C805 = {
+			isa = PBXGroup;
+			children = (
+				1E5C65AB2E4E35C10018C805 /* new-ai-day-work */,
+				1E5C65C22E4E35C30018C805 /* new-ai-day-workTests */,
+				1E5C65CC2E4E35C30018C805 /* new-ai-day-workUITests */,
+				1E5C65AA2E4E35C10018C805 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1E5C65AA2E4E35C10018C805 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1E5C65A92E4E35C10018C805 /* new-ai-day-work.app */,
+				1E5C65BF2E4E35C30018C805 /* new-ai-day-workTests.xctest */,
+				1E5C65C92E4E35C30018C805 /* new-ai-day-workUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1E5C65AB2E4E35C10018C805 /* new-ai-day-work */ = {
+			isa = PBXGroup;
+			children = (
+				1E5C65AC2E4E35C10018C805 /* new_ai_day_workApp.swift */,
+				1E5C65AE2E4E35C10018C805 /* ContentView.swift */,
+				1E5C65B02E4E35C20018C805 /* Assets.xcassets */,
+				1E5C65B52E4E35C20018C805 /* Persistence.swift */,
+				1E5C65BA2E4E35C20018C805 /* new_ai_day_work.entitlements */,
+				1E5C65B72E4E35C20018C805 /* new_ai_day_work.xcdatamodeld */,
+				1E5C65B22E4E35C20018C805 /* Preview Content */,
+			);
+			path = "new-ai-day-work";
+			sourceTree = "<group>";
+		};
+		1E5C65B22E4E35C20018C805 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				1E5C65B32E4E35C20018C805 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		1E5C65C22E4E35C30018C805 /* new-ai-day-workTests */ = {
+			isa = PBXGroup;
+			children = (
+				1E5C65C32E4E35C30018C805 /* new_ai_day_workTests.swift */,
+			);
+			path = "new-ai-day-workTests";
+			sourceTree = "<group>";
+		};
+		1E5C65CC2E4E35C30018C805 /* new-ai-day-workUITests */ = {
+			isa = PBXGroup;
+			children = (
+				1E5C65CD2E4E35C30018C805 /* new_ai_day_workUITests.swift */,
+				1E5C65CF2E4E35C30018C805 /* new_ai_day_workUITestsLaunchTests.swift */,
+			);
+			path = "new-ai-day-workUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1E5C65A82E4E35C10018C805 /* new-ai-day-work */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E5C65D32E4E35C30018C805 /* Build configuration list for PBXNativeTarget "new-ai-day-work" */;
+			buildPhases = (
+				1E5C65A52E4E35C10018C805 /* Sources */,
+				1E5C65A62E4E35C10018C805 /* Frameworks */,
+				1E5C65A72E4E35C10018C805 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "new-ai-day-work";
+			productName = "new-ai-day-work";
+			productReference = 1E5C65A92E4E35C10018C805 /* new-ai-day-work.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1E5C65BE2E4E35C30018C805 /* new-ai-day-workTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E5C65D62E4E35C30018C805 /* Build configuration list for PBXNativeTarget "new-ai-day-workTests" */;
+			buildPhases = (
+				1E5C65BB2E4E35C30018C805 /* Sources */,
+				1E5C65BC2E4E35C30018C805 /* Frameworks */,
+				1E5C65BD2E4E35C30018C805 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E5C65C12E4E35C30018C805 /* PBXTargetDependency */,
+			);
+			name = "new-ai-day-workTests";
+			productName = "new-ai-day-workTests";
+			productReference = 1E5C65BF2E4E35C30018C805 /* new-ai-day-workTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1E5C65C82E4E35C30018C805 /* new-ai-day-workUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E5C65D92E4E35C30018C805 /* Build configuration list for PBXNativeTarget "new-ai-day-workUITests" */;
+			buildPhases = (
+				1E5C65C52E4E35C30018C805 /* Sources */,
+				1E5C65C62E4E35C30018C805 /* Frameworks */,
+				1E5C65C72E4E35C30018C805 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E5C65CB2E4E35C30018C805 /* PBXTargetDependency */,
+			);
+			name = "new-ai-day-workUITests";
+			productName = "new-ai-day-workUITests";
+			productReference = 1E5C65C92E4E35C30018C805 /* new-ai-day-workUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1E5C65A12E4E35C10018C805 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1320;
+				LastUpgradeCheck = 1320;
+				TargetAttributes = {
+					1E5C65A82E4E35C10018C805 = {
+						CreatedOnToolsVersion = 13.2.1;
+					};
+					1E5C65BE2E4E35C30018C805 = {
+						CreatedOnToolsVersion = 13.2.1;
+						TestTargetID = 1E5C65A82E4E35C10018C805;
+					};
+					1E5C65C82E4E35C30018C805 = {
+						CreatedOnToolsVersion = 13.2.1;
+						TestTargetID = 1E5C65A82E4E35C10018C805;
+					};
+				};
+			};
+			buildConfigurationList = 1E5C65A42E4E35C10018C805 /* Build configuration list for PBXProject "new-ai-day-work" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1E5C65A02E4E35C10018C805;
+			productRefGroup = 1E5C65AA2E4E35C10018C805 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1E5C65A82E4E35C10018C805 /* new-ai-day-work */,
+				1E5C65BE2E4E35C30018C805 /* new-ai-day-workTests */,
+				1E5C65C82E4E35C30018C805 /* new-ai-day-workUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1E5C65A72E4E35C10018C805 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E5C65B42E4E35C20018C805 /* Preview Assets.xcassets in Resources */,
+				1E5C65B12E4E35C20018C805 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E5C65BD2E4E35C30018C805 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E5C65C72E4E35C30018C805 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1E5C65A52E4E35C10018C805 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E5C65B62E4E35C20018C805 /* Persistence.swift in Sources */,
+				1E5C65AF2E4E35C10018C805 /* ContentView.swift in Sources */,
+				1E5C65B92E4E35C20018C805 /* new_ai_day_work.xcdatamodeld in Sources */,
+				1E5C65AD2E4E35C10018C805 /* new_ai_day_workApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E5C65BB2E4E35C30018C805 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E5C65C42E4E35C30018C805 /* new_ai_day_workTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E5C65C52E4E35C30018C805 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E5C65CE2E4E35C30018C805 /* new_ai_day_workUITests.swift in Sources */,
+				1E5C65D02E4E35C30018C805 /* new_ai_day_workUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1E5C65C12E4E35C30018C805 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1E5C65A82E4E35C10018C805 /* new-ai-day-work */;
+			targetProxy = 1E5C65C02E4E35C30018C805 /* PBXContainerItemProxy */;
+		};
+		1E5C65CB2E4E35C30018C805 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1E5C65A82E4E35C10018C805 /* new-ai-day-work */;
+			targetProxy = 1E5C65CA2E4E35C30018C805 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1E5C65D12E4E35C30018C805 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1E5C65D22E4E35C30018C805 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		1E5C65D42E4E35C30018C805 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "new-ai-day-work/new_ai_day_work.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"new-ai-day-work/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.lienhui.new-ai-day-work";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1E5C65D52E4E35C30018C805 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "new-ai-day-work/new_ai_day_work.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"new-ai-day-work/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.lienhui.new-ai-day-work";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1E5C65D72E4E35C30018C805 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.lienhui.new-ai-day-workTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/new-ai-day-work.app/Contents/MacOS/new-ai-day-work";
+			};
+			name = Debug;
+		};
+		1E5C65D82E4E35C30018C805 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.lienhui.new-ai-day-workTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/new-ai-day-work.app/Contents/MacOS/new-ai-day-work";
+			};
+			name = Release;
+		};
+		1E5C65DA2E4E35C30018C805 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.lienhui.new-ai-day-workUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = "new-ai-day-work";
+			};
+			name = Debug;
+		};
+		1E5C65DB2E4E35C30018C805 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.lienhui.new-ai-day-workUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = "new-ai-day-work";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1E5C65A42E4E35C10018C805 /* Build configuration list for PBXProject "new-ai-day-work" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E5C65D12E4E35C30018C805 /* Debug */,
+				1E5C65D22E4E35C30018C805 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1E5C65D32E4E35C30018C805 /* Build configuration list for PBXNativeTarget "new-ai-day-work" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E5C65D42E4E35C30018C805 /* Debug */,
+				1E5C65D52E4E35C30018C805 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1E5C65D62E4E35C30018C805 /* Build configuration list for PBXNativeTarget "new-ai-day-workTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E5C65D72E4E35C30018C805 /* Debug */,
+				1E5C65D82E4E35C30018C805 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1E5C65D92E4E35C30018C805 /* Build configuration list for PBXNativeTarget "new-ai-day-workUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E5C65DA2E4E35C30018C805 /* Debug */,
+				1E5C65DB2E4E35C30018C805 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		1E5C65B72E4E35C20018C805 /* new_ai_day_work.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				1E5C65B82E4E35C20018C805 /* new_ai_day_work.xcdatamodel */,
+			);
+			currentVersion = 1E5C65B82E4E35C20018C805 /* new_ai_day_work.xcdatamodel */;
+			path = new_ai_day_work.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 1E5C65A12E4E35C10018C805 /* Project object */;
+}
