@@ -13,10 +13,7 @@ struct PersistenceController {
     static var preview: PersistenceController = {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
-        for _ in 0..<10 {
-            let newItem = Item(context: viewContext)
-            newItem.timestamp = Date()
-        }
+        
         do {
             try viewContext.save()
         } catch {
@@ -29,6 +26,10 @@ struct PersistenceController {
     }()
 
     let container: NSPersistentContainer
+    private static var _isStoreLoaded = false
+    static var isStoreLoaded: Bool {
+        return _isStoreLoaded
+    }
 
     init(inMemory: Bool = false) {
         container = NSPersistentContainer(name: "new_ai_day_work")
@@ -36,6 +37,8 @@ struct PersistenceController {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
         }
         container.viewContext.automaticallyMergesChangesFromParent = true
+        
+        // 加载持久化存储
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
                 // Replace this implementation with code to handle the error appropriately.
@@ -51,6 +54,9 @@ struct PersistenceController {
                 */
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
+            
+            // 标记存储已加载完成
+            PersistenceController._isStoreLoaded = true
         })
     }
 }
