@@ -14,6 +14,17 @@ struct PersistenceController {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
         
+        // 添加示例数据用于预览
+        for index in 0..<3 {
+            let newItem = TaskItem(context: viewContext)
+            newItem.id = UUID()
+            newItem.title = "示例任务 \(index + 1)"
+            newItem.priority = "中"
+            newItem.isCompleted = false
+            newItem.createdAt = Date().timeIntervalSince1970
+            newItem.order = Int16(index)
+        }
+        
         do {
             try viewContext.save()
         } catch {
@@ -27,7 +38,11 @@ struct PersistenceController {
 
     let container: NSPersistentContainer
     private static var _isStoreLoaded = false
+    private static let storeLoadedLock = NSLock()
+    
     static var isStoreLoaded: Bool {
+        storeLoadedLock.lock()
+        defer { storeLoadedLock.unlock() }
         return _isStoreLoaded
     }
 
@@ -37,6 +52,7 @@ struct PersistenceController {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
         }
         container.viewContext.automaticallyMergesChangesFromParent = true
+        container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
         
         // 加载持久化存储
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
@@ -55,8 +71,10 @@ struct PersistenceController {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
             
-            // 标记存储已加载完成
-            PersistenceController._isStoreLoaded = true
+            // 标记存储已加载完成（线程安全）
+            Self.storeLoadedLock.lock()
+            Self._isStoreLoaded = true
+            Self.storeLoadedLock.unlock()
         })
     }
 }

@@ -197,6 +197,9 @@ struct TaskRowView: View {
                 .foregroundColor(.secondary)
                 .padding(.trailing, 8)
                 .opacity(0.5)
+                .onDrag {
+                    NSItemProvider(object: NSString(string: task.id?.uuidString ?? ""))
+                }
             
             // 完成状态复选框
             Button(action: {
@@ -312,6 +315,7 @@ struct ContentView: View {
                 }
                 .onMove(perform: moveTasks)
             }
+            .onDrop(of: [.text], delegate: ListDropDelegate(moveTasks: moveTasks))
             .listStyle(PlainListStyle())
         }
         .frame(minWidth: 400, minHeight: 300)
@@ -350,23 +354,39 @@ struct ContentView: View {
     }
     
     private func moveTasks(from source: IndexSet, to destination: Int) {
-        // 创建任务数组副本
-        var taskArray = tasks.sorted { $0.order < $1.order }
-        
-        // 移动任务
-        taskArray.move(fromOffsets: source, toOffset: destination)
-        
-        // 更新所有任务的order属性
-        for (index, task) in taskArray.enumerated() {
-            task.order = Int16(index)
+        // 确保在主线程中执行
+        DispatchQueue.main.async {
+            // 创建任务数组副本
+            var taskArray = self.tasks.sorted { $0.order < $1.order }
+            
+            // 移动任务
+            taskArray.move(fromOffsets: source, toOffset: destination)
+            
+            // 更新所有任务的order属性
+            for (index, task) in taskArray.enumerated() {
+                task.order = Int16(index)
+            }
+            
+            // 保存更改
+            do {
+                try self.viewContext.save()
+            } catch {
+                print("Error moving tasks: \(error)")
+            }
         }
-        
-        // 保存更改
-        do {
-            try viewContext.save()
-        } catch {
-            print("Error moving tasks: \(error)")
-        }
+    }
+}
+
+// MARK: - ListDropDelegate
+struct ListDropDelegate: DropDelegate {
+    let moveTasks: (IndexSet, Int) -> Void
+    
+    func performDrop(info: DropInfo) -> Bool {
+        return true
+    }
+    
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        return DropProposal(operation: .move)
     }
 }
 

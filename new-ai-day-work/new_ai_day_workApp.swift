@@ -19,9 +19,16 @@ struct new_ai_day_workApp: App {
             if isCoreDataReady {
                 ContentView()
                     .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                    .onAppear {
+                        // 应用启动时的处理
+                    }
             } else {
                 ProgressView("正在初始化数据...")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .onAppear {
+                        // 检查CoreData是否准备就绪
+                        checkCoreDataReadiness()
+                    }
             }
         }
         .commands {
@@ -34,10 +41,6 @@ struct new_ai_day_workApp: App {
         }
         .onChange(of: ScenePhase.active) { _ in
             // 应用启动时创建状态栏图标
-        }
-        .onAppear {
-            // 检查CoreData是否准备就绪
-            checkCoreDataReadiness()
         }
     }
     
