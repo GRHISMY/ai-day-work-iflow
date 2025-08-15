@@ -30,6 +30,60 @@ enum Priority: String, CaseIterable {
     }
 }
 
+// MARK: - 科技风格扩展
+extension View {
+    /// 应用科技风格的背景渐变
+    func techStyleBackground() -> some View {
+        self.background(
+            LinearGradient(
+                gradient: Gradient(colors: [
+                    Color(red: 0.1, green: 0.1, blue: 0.1),  // 深黑灰色
+                    Color(red: 0.15, green: 0.15, blue: 0.15), // 中等灰
+                    Color(red: 0.2, green: 0.2, blue: 0.2)   // 浅灰
+                ]),
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
+    }
+    
+    /// 应用科技风格的边框
+    func techStyleBorder() -> some View {
+        self.overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(
+                    LinearGradient(
+                        gradient: Gradient(colors: [
+                            Color.gray.opacity(0.5),
+                            Color.gray.opacity(0.3),
+                            Color.gray.opacity(0.5)
+                        ]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+    }
+    
+    /// 应用科技风格的按钮样式
+    func techStyleButton() -> some View {
+        self
+            .foregroundColor(.white)
+            .background(
+                LinearGradient(
+                    gradient: Gradient(colors: [
+                        Color(red: 0.3, green: 0.3, blue: 0.3),
+                        Color(red: 0.2, green: 0.2, blue: 0.2)
+                    ]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .cornerRadius(6)
+    }
+}
+
 // MARK: - TaskProgressView
 struct TaskProgressView: View {
     let progress: Double
@@ -41,34 +95,32 @@ struct TaskProgressView: View {
             HStack {
                 Text("进度:")
                     .font(.headline)
+                    .foregroundColor(.white)
                 Spacer()
                 Text("\(Int(progress * 100))% (\(completed)/\(total))")
                     .font(.headline)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(.gray)
             }
             
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     // 背景进度条
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(Color(NSColor.controlBackgroundColor))
+                        .fill(Color.black.opacity(0.3))
                         .frame(height: 8)
                     
                     // 进度条
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(progressColor)
+                        .fill(progressColorTechStyle)
                         .frame(width: CGFloat(progress) * geometry.size.width, height: 8)
                 }
             }
             .frame(height: 8)
         }
         .padding()
-        .background(Color(NSColor.windowBackgroundColor))
+        .techStyleBackground()
         .cornerRadius(8)
-        .overlay(
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(Color(NSColor.separatorColor), lineWidth: 0.5)
-        )
+        .techStyleBorder()
     }
     
     private var progressColor: Color {
@@ -79,6 +131,17 @@ struct TaskProgressView: View {
             return Color(red: 255/255, green: 215/255, blue: 64/255)  // 黄色
         default:
             return Color(red: 105/255, green: 240/255, blue: 174/255)  // 绿色
+        }
+    }
+    
+    private var progressColorTechStyle: Color {
+        switch progress {
+        case 0..<0.31:
+            return Color(red: 0.8, green: 0.2, blue: 0.2)  // 深红色
+        case 0.31..<0.71:
+            return Color(red: 0.8, green: 0.7, blue: 0.1)  // 深黄色
+        default:
+            return Color(red: 0.2, green: 0.7, blue: 0.4)  // 深绿色
         }
     }
 }
@@ -109,17 +172,20 @@ struct TaskEditView: View {
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("任务信息")) {
+                Section(header: Text("任务信息").foregroundColor(.white)) {
                     TextField("任务标题", text: $title)
+                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                        .padding(4)
                     TextEditor(text: $description)
-                        .frame(height: 80)
+                        .frame(height: 120)
                         .overlay(
                             RoundedRectangle(cornerRadius: 4)
-                                .stroke(Color(NSColor.separatorColor), lineWidth: 0.5)
+                                .stroke(Color.gray.opacity(0.5), lineWidth: 1)
                         )
+                        .padding(4)
                 }
                 
-                Section(header: Text("优先级")) {
+                Section(header: Text("优先级").foregroundColor(.white)) {
                     Picker("优先级", selection: $priority) {
                         ForEach(Priority.allCases, id: \.self) { priority in
                             HStack {
@@ -127,11 +193,13 @@ struct TaskEditView: View {
                                     .fill(priority.color)
                                     .frame(width: 10, height: 10)
                                 Text(priority.displayName)
+                                    .foregroundColor(.white)
                             }
                             .tag(priority)
                         }
                     }
                     .pickerStyle(SegmentedPickerStyle())
+                    .padding(4)
                 }
             }
             .navigationTitle(task == nil ? "添加任务" : "编辑任务")
@@ -140,6 +208,7 @@ struct TaskEditView: View {
                     Button("取消") {
                         presentationMode.wrappedValue.dismiss()
                     }
+                    .techStyleButton()
                 }
                 
                 ToolbarItem(placement: .confirmationAction) {
@@ -147,9 +216,11 @@ struct TaskEditView: View {
                         saveTask()
                     }
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .techStyleButton()
                 }
             }
-            .frame(minWidth: 400, minHeight: 300)
+            .frame(minWidth: 350, minHeight: 500)  // 调整为竖向长边
+            .techStyleBackground()
         }
     }
     
@@ -187,6 +258,10 @@ struct TaskEditView: View {
 struct TaskRowView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @ObservedObject var task: TaskItem
+    var isDragged: Bool = false
+    var onDragStart: (() -> Void)? = nil
+    
+    @State private var isHovered = false
     
     var onEdit: () -> Void = {}
     
@@ -194,11 +269,12 @@ struct TaskRowView: View {
         HStack {
             // 拖拽图标
             Image(systemName: "line.3.horizontal")
-                .foregroundColor(.secondary)
+                .foregroundColor(isHovered ? .white : .gray)
                 .padding(.trailing, 8)
-                .opacity(0.5)
+                .opacity(isDragged ? 1.0 : (isHovered ? 1.0 : 0.7))
                 .onDrag {
-                    NSItemProvider(object: NSString(string: task.id?.uuidString ?? ""))
+                    onDragStart?()
+                    return NSItemProvider(object: NSString(string: task.id?.uuidString ?? ""))
                 }
             
             // 完成状态复选框
@@ -207,7 +283,7 @@ struct TaskRowView: View {
                 saveContext()
             }) {
                 Image(systemName: task.isCompleted ? "checkmark.square.fill" : "square")
-                    .foregroundColor(task.isCompleted ? .green : .primary)
+                    .foregroundColor(task.isCompleted ? .green : (isHovered ? .white : .gray))
                     .frame(width: 20, height: 20)
             }
             .buttonStyle(PlainButtonStyle())
@@ -215,7 +291,7 @@ struct TaskRowView: View {
             // 任务标题
             Text(task.title ?? "未命名任务")
                 .strikethrough(task.isCompleted)
-                .foregroundColor(task.isCompleted ? .secondary : .primary)
+                .foregroundColor(task.isCompleted ? .gray : (isHovered ? .white : .white))
             
             Spacer()
             
@@ -230,26 +306,34 @@ struct TaskRowView: View {
                 }
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
-                .background(priorityEnum.color.opacity(0.2))
-                .foregroundColor(priorityEnum.color)
+                .background(priorityEnum.color.opacity(isHovered ? 0.5 : 0.3))
+                .foregroundColor(.white)
                 .cornerRadius(4)
             }
             
             // 编辑按钮
             Button(action: onEdit) {
                 Image(systemName: "pencil")
-                    .foregroundColor(.secondary)
+                    .foregroundColor(isHovered ? .white : .gray)
             }
             .buttonStyle(PlainButtonStyle())
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)
-        .background(Color(NSColor.controlBackgroundColor))
+        .background(isDragged ? Color.clear : (isHovered ? Color.black.opacity(0.3) : Color.black.opacity(0.2)))
         .cornerRadius(8)
         .overlay(
             RoundedRectangle(cornerRadius: 8)
-                .stroke(Color(NSColor.separatorColor), lineWidth: 0.5)
+                .stroke(isHovered ? Color.gray.opacity(0.6) : Color.gray.opacity(0.3), lineWidth: 1)
         )
+        .opacity(isDragged ? 0.0 : 1.0)  // 被拖拽时在列表中消失
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.2)) {
+                isHovered = hovering
+            }
+        }
+        .scaleEffect(isHovered ? 1.02 : 1.0)
+        .animation(.easeInOut(duration: 0.2), value: isHovered)
     }
     
     private func saveContext() {
@@ -271,6 +355,7 @@ struct ContentView: View {
     
     @State private var isEditingTask = false
     @State private var taskToEdit: TaskItem?
+    @State private var draggedTask: TaskItem?
     
     var body: some View {
         VStack(spacing: 0) {
@@ -293,6 +378,12 @@ struct ContentView: View {
                         Text("添加任务")
                     }
                 }
+                .techStyleButton()
+                .onHover { hovering in
+                    if hovering {
+                        // 悬停时的视觉反馈可以在这里添加
+                    }
+                }
                 .sheet(isPresented: $isEditingTask) {
                     TaskEditView(task: taskToEdit) {
                         // 保存后的回调
@@ -308,17 +399,35 @@ struct ContentView: View {
             // 任务列表
             List {
                 ForEach(tasks.sorted { $0.order < $1.order }, id: \.id) { task in
-                    TaskRowView(task: task, onEdit: {
-                        taskToEdit = task
-                        isEditingTask = true
-                    })
+                    TaskRowView(
+                        task: task,
+                        isDragged: task.id == draggedTask?.id,
+                        onDragStart: {
+                            draggedTask = task
+                        },
+                        onEdit: {
+                            taskToEdit = task
+                            isEditingTask = true
+                        }
+                    )
                 }
                 .onMove(perform: moveTasks)
             }
-            .onDrop(of: [.text], delegate: ListDropDelegate(moveTasks: moveTasks))
+            .onDrop(of: [.text], delegate: ListDropDelegate(moveTasks: moveTasks, draggedTask: $draggedTask))
             .listStyle(PlainListStyle())
+            .background(Color.black.opacity(0.1))
+            
+            // 拖拽时的浮动预览
+            if let draggedTask = draggedTask {
+                TaskRowView(task: draggedTask, isDragged: true)
+                    .opacity(0.8)
+                    .zIndex(1)
+                    .padding(.horizontal)
+                    .padding(.vertical, 4)
+            }
         }
         .frame(minWidth: 400, minHeight: 300)
+        .techStyleBackground()
         .navigationTitle("iFlow")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -328,6 +437,7 @@ struct ContentView: View {
                 }) {
                     Label("添加任务", systemImage: "plus")
                 }
+                .techStyleButton()
             }
         }
     }
@@ -380,9 +490,18 @@ struct ContentView: View {
 // MARK: - ListDropDelegate
 struct ListDropDelegate: DropDelegate {
     let moveTasks: (IndexSet, Int) -> Void
+    @Binding var draggedTask: TaskItem?
     
     func performDrop(info: DropInfo) -> Bool {
+        // 拖拽结束时清除draggedTask状态
+        DispatchQueue.main.async {
+            self.draggedTask = nil
+        }
         return true
+    }
+    
+    func dropEntered(info: DropInfo) {
+        // 拖拽进入时可以添加视觉反馈
     }
     
     func dropUpdated(info: DropInfo) -> DropProposal? {

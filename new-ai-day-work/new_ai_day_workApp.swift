@@ -20,7 +20,14 @@ struct new_ai_day_workApp: App {
                 ContentView()
                     .environment(\.managedObjectContext, persistenceController.container.viewContext)
                     .onAppear {
-                        // 应用启动时的处理
+                        // 设置窗口默认尺寸，使高度大于宽度
+                        if let window = NSApp.mainWindow ?? NSApp.keyWindow {
+                            let frame = NSRect(x: window.frame.origin.x, 
+                                             y: window.frame.origin.y, 
+                                             width: 350, 
+                                             height: 550)
+                            window.setFrame(frame, display: true, animate: true)
+                        }
                     }
             } else {
                 ProgressView("正在初始化数据...")
